@@ -4,6 +4,11 @@
 # to ~/OS and runs its installer, which fetches everything else. Safe to run again.
 export PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin:$PATH"
 print -P "%BInstalling OS%b"
+print "  It needs you three times: your Mac password (if Homebrew is missing), a GitHub sign-in, and later the sign-ins in OS."
+print "  Everything else runs by itself. It is safe to paste this line again at any time."
+# Homebrew is told not to stop and ask "Do you want to proceed?" partway through, and not to upgrade other programs.
+export HOMEBREW_NO_ASK=1 HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_UPGRADE=1 HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1 HOMEBREW_NO_ENV_HINTS=1
+unset HOMEBREW_ASK
 # Homebrew brings git and the GitHub helper. It is only installed when one of them is missing.
 if ! command -v gh >/dev/null || ! git --version >/dev/null 2>&1; then
   if ! command -v brew >/dev/null; then
@@ -15,7 +20,11 @@ if ! command -v gh >/dev/null || ! git --version >/dev/null 2>&1; then
   command -v gh >/dev/null || brew install gh || { print "The GitHub helper could not be installed. Paste the line again."; exit 1; }
 fi
 if ! gh auth status >/dev/null 2>&1; then
-  print "  … sign in to GitHub: a code is shown here, your browser opens, you paste the code and approve"
+  print "  … sign in to GitHub. What you will see, in order:"
+  print "      1. it may ask \"Authenticate Git with your GitHub credentials?\": press Return"
+  print "      2. it shows a one-time code (like ABCD-1234): copy it"
+  print "      3. \"Press Enter to open github.com in your browser\": press Return. It waits here until you do."
+  print "      4. in the browser, paste the code and approve. Then come back to this window."
   gh auth login --hostname github.com --git-protocol https --web || { print "GitHub sign-in did not finish. Paste the line again."; exit 1; }
 fi
 gh auth setup-git
