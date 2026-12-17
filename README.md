@@ -34,7 +34,7 @@ everything that one does.
 |---|---|---|
 | The ad-making skills | `~/.claude/skills` | Yours are kept. A skill of yours with the same name as one of these is left as it is, and named on screen |
 | The workspace: copywriting rules, tools, brand, product and research files | `~/Desktop/TrueForm Workspace` | Your files are kept. The system's folders go in beside them; nothing of yours is replaced |
-| Music, sound effects, pictures (about 750 MB) | `creative/`, `brand/` and `products/` in the workspace | A file of yours with the same name is kept |
+| Music, sound effects, pictures (about 430 MB) | `creative/`, `brand/` and `products/` in the workspace | A file of yours with the same name is kept |
 | Two Claude Code hooks (a "Claude is working" light, a read-only guard on Shopify, Meta Ads and Drive) | `~/.claude/hooks`, `~/.claude/settings.json` | Your settings are kept; a copy of the file as it was is saved beside it |
 
 It does not read or send your keys, does not touch your ad account, and spends nothing.
